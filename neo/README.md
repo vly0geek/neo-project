@@ -1,8 +1,8 @@
 # neo — HR & Points (front-end)
 
-A complete, build-free front-end for **neo**: attendance colours, monthly points,
-ranking, tasks, ratings, recognition, approvals, disputes, learning, HR reports
+A complete, build-free front-end for **neo**: attendance colours, monthly points, ranking, tasks, ratings, recognition, approvals, disputes, learning, HR reports
 and Excel export. Everything runs in the browser; the demo backend is
+
 `localStorage`.
 
 The original single-file prototype is preserved at
@@ -20,14 +20,11 @@ python3 -m http.server 8000
 #   http://localhost:8000/neo-v0.9.html   (same app, legacy entry point)
 ```
 
-You do **not** strictly need `http.server`: the app uses classic
-`<script src="…">` tags (not ES modules), so opening `file://…/neo/neo.html`
-directly usually works. A local server is strongly recommended because some
-browsers restrict `localStorage` on `file://`, and a server gives a stable
+You do **not** strictly need `http.server`: the app uses classic `<script src="…">` tags (not ES modules), so opening `file://…/neo/neo.html`
+directly usually works. A local server is strongly recommended because some browsers restrict `localStorage` on `file://`, and a server gives a stable
 origin, clean asset paths and a readable console/network tab.
 
-There is no build step, no npm install and no backend. To reset everything,
-log in to the demo and use **Reset demo data**, or clear this site's
+There is no build step, no npm install and no backend. To reset everything, log in to the demo and use **Reset demo data**, or clear this site's
 `localStorage` key `neo_v09_db`.
 
 > After editing a module, hard-refresh (`Ctrl/Cmd + Shift + R`). Browsers cache
@@ -87,48 +84,6 @@ views → actions → export → router → boot. `VIEWS` and `ACT` are filled b
 view/action modules.
 
 ---
-
-## Bugs from `neo-notes/notes.txt` — status
-
-All three were verified in a real browser against this build:
-
-1. **Forgot-password / null token** — `ACT.forgot` only renders a reset link
-   when `requestPasswordReset()` returns a real token. Unknown emails get the
-   neutral message and **never** `#/reset?token=null`. The reset view also
-   rejects a missing token and offers "request a new link".
-2. **`syncLogin` never called** — every role mutation now syncs the login
-   account: *Make dept manager*, role change, department move. Verified:
-   promoting `employee@demo.neo` to CRM manager changed both the employee role
-   and `db.users[].role` (and demoted the previous manager's login too).
-3. **`askConfirm` unused** — department delete and demo reset use the custom
-   async modal. Confirmation was also added to revoke-invite and
-   restore-default-rules. No native `confirm()` remains.
-
-### Additional bugs found and fixed during the split
-
-- Onboarding wizard kept `wizardStep` across company signups, so a second
-  signup started at step 5. Reset on signup/logout.
-- Accepting an invite in a company with **no departments** created an employee
-  in a ghost `General` department. The department is now created for real, and
-  the login role is derived from the employee role.
-- Clock-in red→black alerts read a stale memoized count (off by one). Cache is
-  invalidated before conversion.
-- Toast messages were injected with `innerHTML`; user-controlled text now uses
-  `textContent` (prevents DOM XSS).
-- Corrupt/partial `localStorage` data could boot into a broken app; `loadDb`
-  now validates the shape and reseeds.
-- Login `?redirect=` was ignored; internal app redirects now work (with the
-  role-tab guard still applied).
-- Demo "View as" used router navigation that reset `meId`; it now updates the
-  URL without re-entering the router. It is only shown to the demo admin.
-- A non-admin invitee could see the admin's onboarding wizard; they now get a
-  "Setup in progress" screen.
-- Copy-link / copy-invite depend on `navigator.clipboard`; added an
-  `execCommand` fallback for `file://` and older browsers.
-- Excel export had no offline path; added a **CSV fallback** button and download
-  helper.
-- Added robust guards for double-clicked approvals, missing dates, empty
-  department deletes, and safe text rendering.
 
 ## Verification performed
 
