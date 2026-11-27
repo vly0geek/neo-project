@@ -1,0 +1,7 @@
+/* neo — tiny i18n dictionary (en / ar) */
+const I18N={
+  en:{home:'My standing',mytasks:'My tasks',clock:'Clock in/out',team:'My team',approvals:'Approvals',give:'Give points',kpi:'Tasks & ratings',alerts:'Pattern alerts',hrdash:'HR dashboard',learning:'Learning',reports:'Reports & export',settings:'Settings',users:'Users & invites',departments:'Departments',rules:'Rules',audit:'Audit log',screens:'Screens',notif:'Notifications',disputes:'Disputes',viewAs:'View as:',r_admin:'Admin',r_director:'Director',r_hr:'HR',r_leader:'Team leader',r_employee:'Employee',lg_green:'Green — early',lg_blue:'Blue — on time',lg_black:'Black — late',lg_red:'Red — left early / short break (3 = 1 black)',lg_excused:'Excused'},
+  ar:{home:'موقفي',mytasks:'مهامي',clock:'تسجيل الحضور',team:'فريقي',approvals:'الموافقات',give:'إعطاء نقاط',kpi:'المهام والتقييم',alerts:'تنبيهات الأنماط',hrdash:'لوحة الموارد البشرية',learning:'التعلم',reports:'التقارير والتصدير',settings:'الإعدادات',users:'المستخدمون والدعوات',departments:'الأقسام',rules:'القواعد',audit:'سجل التدقيق',screens:'الشاشات',notif:'الإشعارات',disputes:'الاعتراضات',viewAs:'العرض كـ:',r_admin:'المسؤول',r_director:'المدير التنفيذي',r_hr:'الموارد البشرية',r_leader:'قائد الفريق',r_employee:'موظف',lg_green:'أخضر — مبكر',lg_blue:'أزرق — في الموعد',lg_black:'أسود — متأخر',lg_red:'أحمر — انصراف مبكر / استراحة قصيرة',lg_excused:'معذور'}
+};
+let lang=(()=>{try{return localStorage.getItem('neo_lang')||'en'}catch(e){return 'en'}})();
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;

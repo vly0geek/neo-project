@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="neo — attendance, tasks, ratings and recognition in one clear monthly score.">
+  <meta name="theme-color" content="#4f46e5">
+  <title>neo — HR &amp; Points</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='14' cy='32' r='9' fill='%231f9d55'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%232563eb'/%3E%3Ccircle cx='50' cy='32' r='9' fill='%231c1c1c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/neo.css">
+  <!-- Third-party (Excel export). The app still works offline with the CSV fallback. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <!-- 01 · Core: constants, helpers, i18n, rules, storage -->
+  <script src="js/01-core/constants.js"></script>
+  <script src="js/01-core/helpers.js"></script>
+  <script src="js/01-core/i18n.js"></script>
+  <script src="js/01-core/rules.js"></script>
+  <script src="js/01-core/storage.js"></script>
+
+  <!-- 02 · DB: schema + migration/demo seeding -->
+  <script src="js/02-db/schema.js"></script>
+  <script src="js/02-db/migrate.js"></script>
+
+  <!-- 03 · Auth -->
+  <script src="js/03-auth/service.js"></script>
+  <script src="js/03-auth/session.js"></script>
+
+  <!-- 04 · State (+ VIEWS/ACT registries) -->
+  <script src="js/04-state/state.js"></script>
+
+  <!-- 05 · Domain -->
+  <script src="js/05-domain/org.js"></script>
+  <script src="js/05-domain/classify.js"></script>
+  <script src="js/05-domain/stats.js"></script>
+  <script src="js/05-domain/ranking.js"></script>
+  <script src="js/05-domain/ledger.js"></script>
+  <script src="js/05-domain/alerts.js"></script>
+  <script src="js/05-domain/register.js"></script>
+  <script src="js/05-domain/notify.js"></script>
+
+  <!-- 06 · UI base -->
+  <script src="js/06-ui/components.js"></script>
+  <script src="js/06-ui/toast.js"></script>
+  <script src="js/06-ui/roles.js"></script>
+  <script src="js/06-ui/theme.js"></script>
+  <script src="js/06-ui/render-app.js"></script>
+
+  <!-- 07 · Views: public -->
+  <script src="js/07-views/public/landing.js"></script>
+  <script src="js/07-views/public/about.js"></script>
+  <script src="js/07-views/public/login.js"></script>
+  <script src="js/07-views/public/signup.js"></script>
+  <script src="js/07-views/public/forgot.js"></script>
+  <script src="js/07-views/public/reset.js"></script>
+  <script src="js/07-views/public/invite.js"></script>
+  <!-- 07 · Views: onboarding -->
+  <script src="js/07-views/onboarding/wizard.js"></script>
+  <!-- 07 · Views: app tabs -->
+  <script src="js/07-views/app/home.js"></script>
+  <script src="js/07-views/app/disputes.js"></script>
+  <script src="js/07-views/app/mytasks.js"></script>
+  <script src="js/07-views/app/clock.js"></script>
+  <script src="js/07-views/app/screens.js"></script>
+  <script src="js/07-views/app/notif.js"></script>
+  <script src="js/07-views/app/team.js"></script>
+  <script src="js/07-views/app/approvals.js"></script>
+  <script src="js/07-views/app/give.js"></script>
+  <script src="js/07-views/app/kpi.js"></script>
+  <script src="js/07-views/app/alerts.js"></script>
+  <script src="js/07-views/app/hrdash.js"></script>
+  <script src="js/07-views/app/learning.js"></script>
+  <script src="js/07-views/app/reports.js"></script>
+  <script src="js/07-views/app/settings.js"></script>
+  <script src="js/07-views/app/users.js"></script>
+  <script src="js/07-views/app/departments.js"></script>
+  <script src="js/07-views/app/rules.js"></script>
+  <script src="js/07-views/app/audit.js"></script>
+
+  <!-- 08 · Actions -->
+  <script src="js/08-actions/auth.js"></script>
+  <script src="js/08-actions/onboarding.js"></script>
+  <script src="js/08-actions/settings.js"></script>
+  <script src="js/08-actions/points.js"></script>
+  <script src="js/08-actions/disputes.js"></script>
+  <script src="js/08-actions/tasks.js"></script>
+  <script src="js/08-actions/clock.js"></script>
+  <script src="js/08-actions/training.js"></script>
+  <script src="js/08-actions/admin.js"></script>
+  <script src="js/08-actions/nav.js"></script>
+
+  <!-- 09 · Export -->
+  <script src="js/09-export/xlsx.js"></script>
+
+  <!-- 10 · Router -->
+  <script src="js/10-router/router.js"></script>
+
+  <!-- 99 · Events + boot (must be last) -->
+  <script src="js/99-main.js"></script>
+</body>
+</html>

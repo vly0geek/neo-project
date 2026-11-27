@@ -1,0 +1,6 @@
+/* neo — Learning log view */
+VIEWS.learning=()=>{
+  // Guard: no employees yet
+  if(ranked().length===0)return `<div class="card">${blockEmpty('📚','No employees yet','Add employees from Settings → Users & invites before logging trainings.')}</div>`;
+  return `<div class="grid"><div class="card"><h2>Log training</h2><label>Employee</label><select id="tEmp">${empOpts(ranked())}</select><label>Course</label><input id="tCourse" value="Time management essentials"><label>Source</label><select id="tSource"><option>Logged by company HR</option><option ${state.company.modules.ldIntegrations?'':'disabled'}>Udemy (integration)</option><option ${state.company.modules.ldIntegrations?'':'disabled'}>Coursera (integration)</option><option ${state.company.modules.ldIntegrations?'':'disabled'}>Yanfaa (integration)</option></select><label>Date</label><input type="date" id="tDate" value="${today()}"><button class="btn" data-act="train">Log training</button></div><div class="card"><h2>Training log</h2><div class="scroll"><table><thead><tr><th>Employee</th><th>Course</th><th>Source</th><th>Date</th></tr></thead><tbody>${state.trainings.slice().reverse().map(t=>`<tr><td>${esc(emp(t.empId).name)}</td><td>${esc(t.course)}</td><td class="muted">${esc(t.source)}</td><td>${t.date}</td></tr>`).join('')||rowEmpty(4,'📚','No trainings yet')}</tbody></table></div></div></div>`;
+};
